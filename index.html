@@ -206,7 +206,7 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13px;text-align:center}
 </div><div class="offer-right">
 <p style="letter-spacing:.1em;font-weight:800;font-size:12px;color:var(--gold);text-transform:uppercase">Oferta de lançamento — dezembro</p>
 <div style="margin:14px 0"><span style="text-decoration:line-through;color:#D8C3B2;font-weight:700">De R$ 147 por</span><div style="font-family:'Bricolage Grotesque';font-size:56px;line-height:1;font-weight:800">R$ 37<span style="font-size:20px">,00</span></div><p style="color:#D8C3B2;margin:6px 0 0">ou 4x de R$ 10,03 no cartão • Pix com liberação imediata</p></div>
-<a class="cta" id="buyBtn" href="https://pay.kiwify.com.br/LGx9dtA" onclick="if(window.fbq){fbq('track','InitiateCheckout',{content_name:'Combo Festa em Casa',value:37.00,currency:'BRL'});}">SIM, QUERO MINHA FESTA EM CASA →<small>Pagamento seguro • Acesso imediato</small></a>
+<a class="cta" id="buyBtn" href="https://pay.kiwify.com.br/LGx9dtA">SIM, QUERO MINHA FESTA EM CASA →<small>Pagamento seguro • Acesso imediato</small></a>
 <p class="micro" style="color:#D8C3B2">Compra protegida pela garantia da Kiwify. Você recebe login e senha por e-mail.</p>
 <p style="background:rgba(19,122,62,.25);border:1px solid #4ADE80;border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.5;margin:12px 0 0">🛡️ <strong>Garantia de 7 dias:</strong> Você tem 7 dias para pedir seu dinheiro de volta, sem perguntas, reembolso integral.</p>
 <ul style="list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;font-size:14px"><li>✓ Perfeito para aniversário, chá de bebê e confraternização em casa</li><li>✓ Não precisa de forno profissional nem de experiência na cozinha</li><li>✓ Quantidades e lista de compras prontas para não faltar nem sobrar demais</li></ul>
@@ -236,6 +236,93 @@ const EXAMPLE={homePizza:18,homeEsfiha:1.20,homeBrig:0.90,outPizza:55,outEsfiha:
 function calcParty(){const g=+document.getElementById('guests').value;const t=document.getElementById('partyType').value;const per=PER[t]||PER.aniversario;document.getElementById('oGuests').textContent=g+' pessoas';const pizzas=Math.ceil(g*per.pizza),esfihas=Math.round(g*per.esfiha),brigs=Math.round(g*per.brig);document.getElementById('rPizzas').textContent=pizzas+(pizzas===1?' pizza':' pizzas');document.getElementById('rEsfihas').textContent=esfihas+' unidades';document.getElementById('rBrigadeiros').textContent=brigs+' unidades';const home=pizzas*EXAMPLE.homePizza+esfihas*EXAMPLE.homeEsfiha+brigs*EXAMPLE.homeBrig;const out=pizzas*EXAMPLE.outPizza+esfihas*EXAMPLE.outEsfiha+brigs*EXAMPLE.outBrig;const buffet=g*EXAMPLE.buffetPerPerson;const saving=Math.max(out-home,0);document.getElementById('rSaving').textContent='Economize ~'+fmt(saving)+' vs. pedir pronto';document.getElementById('rDetail').textContent='Fazendo em casa: ~'+fmt(home)+' • Pedindo pronto (exemplo): ~'+fmt(out)+' • Serviço de festa / buffet (exemplo): ~'+fmt(buffet)+' — economia vs. buffet de ~'+fmt(Math.max(buffet-home,0))+'.';}
 document.getElementById('guests').addEventListener('input',calcParty);document.getElementById('partyType').addEventListener('change',calcParty);calcParty();
 const sticky=document.getElementById('sticky');window.addEventListener('scroll',()=>{sticky.style.display=window.scrollY>700?'flex':'';},{passive:true});
+</script>
+<!-- Agente de funil — rastreamento de conversão (Meta Pixel 2202247643705698). Não coleta dados pessoais. -->
+<script>
+(function(){
+  if(!window.fbq){return;}
+  var PRODUCT='Combo Festa em Casa';
+  var CHECKOUT='https://pay.kiwify.com.br/LGx9dtA';
+  var VALUE=37.00;
+  var fired={};
+  var maxScroll=0,lastSection='hero';
+  function once(key){if(fired[key])return false;fired[key]=true;return true;}
+  /* Uma vez por sessão (persiste entre recarregamentos na mesma sessão) */
+  function oncePerSession(key){
+    if(fired[key])return false;
+    try{
+      var sk='funnel_'+key;
+      if(window.sessionStorage&&sessionStorage.getItem(sk))return false;
+      if(window.sessionStorage)sessionStorage.setItem(sk,'1');
+    }catch(e){}
+    fired[key]=true;return true;
+  }
+  function trackCustom(name,params){try{fbq('trackCustom',name,params||{});}catch(e){}}
+  function trackStd(name,params){try{fbq('track',name,params||{});}catch(e){}}
+  /* ViewContent ao carregar */
+  trackStd('ViewContent',{content_name:PRODUCT,content_category:'Culinária',value:VALUE,currency:'BRL'});
+  /* Profundidade de rolagem — uma vez cada */
+  function scrollPct(){var d=document.documentElement;var h=d.scrollHeight-d.clientHeight;if(h<=0)return 100;return Math.round(((window.scrollY||window.pageYOffset||0)/h)*100);}
+  function onScroll(){var p=scrollPct();if(p>maxScroll)maxScroll=p;[25,50,75,100].forEach(function(n){if(p>=n&&oncePerSession('scroll'+n)){trackCustom('ScrollDepth'+n,{content_name:PRODUCT,scroll_depth:n});}});}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  /* SectionView — uma vez por seção */
+  var sectionTargets=[];
+  function addSection(el,name){if(el&&sectionTargets.indexOf(el)<0){sectionTargets.push({el:el,name:name});}}
+  addSection(document.querySelector('header.hero'),'hero');
+  addSection(document.getElementById('por-dentro'),'por-dentro');
+  addSection(document.getElementById('oferta'),'oferta');
+  document.querySelectorAll('section').forEach(function(s){
+    var h=s.querySelector('h2');var t=h?h.textContent:'';
+    if(/Tudo pronto/.test(t))addSection(s,'conteudo');
+    if(/Quantas pessoas/.test(t))addSection(s,'calculadora');
+    if(s.querySelector('.faq'))addSection(s,'faq');
+    if(s.querySelector('.final'))addSection(s,'final');
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var found=null;sectionTargets.forEach(function(st){if(st.el===en.target)found=st;});
+        if(found&&once('section_'+found.name)){lastSection=found.name;trackCustom('SectionView',{content_name:PRODUCT,section_name:found.name});}
+      });
+    },{threshold:0.25});
+    sectionTargets.forEach(function(st){io.observe(st.el);});
+  }
+  /* Calculadora usada */
+  var guests=document.getElementById('guests'),partyType=document.getElementById('partyType');
+  function calcUsed(){if(once('calc')){trackCustom('CalculatorUsed',{content_name:PRODUCT});}}
+  if(guests){guests.addEventListener('input',calcUsed);guests.addEventListener('change',calcUsed);}
+  if(partyType){partyType.addEventListener('change',calcUsed);}
+  /* FAQ aberto */
+  document.querySelectorAll('details').forEach(function(d){
+    d.addEventListener('toggle',function(){
+      if(d.open){var s=d.querySelector('summary');trackCustom('FAQOpened',{content_name:PRODUCT,question:s?(s.textContent||'').trim().slice(0,120):''});}
+    });
+  });
+  /* Clique em CTA + InitiateCheckout só no checkout real */
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a.cta'):null;
+    if(!a)return;
+    var loc='meio';
+    if(a.closest('#sticky'))loc='sticky';
+    else if(a.id==='buyBtn'||a.closest('#oferta'))loc='oferta';
+    else if(a.closest('header.hero'))loc='hero';
+    else if(a.closest('.final'))loc='final';
+    else if(a.closest('section.dark'))loc='calculadora';
+    else if(a.closest('#por-dentro'))loc='por-dentro';
+    var txt=(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,80);
+    trackCustom('CTAClick',{content_name:PRODUCT,button_location:loc,button_text:txt});
+    var href=a.getAttribute('href')||'';
+    if(href===CHECKOUT){trackStd('InitiateCheckout',{content_name:PRODUCT,value:VALUE,currency:'BRL'});}
+  });
+  /* Tempo na página */
+  setTimeout(function(){if(once('t30'))trackCustom('TimeOnPage30s',{content_name:PRODUCT});},30000);
+  setTimeout(function(){if(once('t60'))trackCustom('TimeOnPage60s',{content_name:PRODUCT});},60000);
+  /* Saída — onde abandonou */
+  function onExit(){if(once('exit')){trackCustom('ExitIntent',{content_name:PRODUCT,last_section:lastSection,max_scroll:maxScroll});}}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)onExit();});
+  window.addEventListener('pagehide',onExit);
+})();
 </script>
 </body>
 </html>
