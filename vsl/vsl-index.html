@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combo Festa em Casa — Assista ao vídeo</title>
+<meta name="description" content="Assista ao vídeo e veja por dentro o Combo Festa em Casa: 30 receitas de pizzas, esfihas e brigadeiros + o app Planejador da Festa, por R$ 37.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#1E120B;color:#fff;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 48px}
+  .wrap{width:100%;max-width:860px;text-align:center}
+  .eyebrow{color:#E9A426;font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase;margin-bottom:12px}
+  h1{font-size:clamp(24px,4.5vw,38px);font-weight:900;line-height:1.15;margin-bottom:8px}
+  h1 span{color:#E9A426}
+  .sub{color:#D8C6B4;font-size:clamp(15px,2.5vw,18px);line-height:1.5;margin-bottom:22px}
+  .vsl-frame{position:relative;aspect-ratio:16/9;background:#120B06;border:1px solid #4A3222;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cta{display:inline-block;margin-top:26px;background:#D9480F;color:#fff;font-weight:900;font-size:clamp(17px,3vw,21px);text-decoration:none;padding:18px 34px;border-radius:12px;box-shadow:0 8px 24px rgba(217,72,15,.35)}
+  .cta:hover{filter:brightness(1.08)}
+  .cta-note{margin-top:12px;color:#D8C6B4;font-size:14px}
+  .guarantee{margin-top:26px;border:1px solid #4A3222;border-radius:12px;padding:16px 18px;color:#F0E4D6;font-size:15px;line-height:1.55;background:#2A1A10}
+  .guarantee strong{color:#E9A426}
+  .secure{margin-top:14px;color:#A98F78;font-size:13px}
+</style>
+<!-- Meta Pixel — Combo Festa em Casa (pixel único dos 5 produtos, ID 2202247643705698) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2202247643705698');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2202247643705698&ev=PageView&noscript=1" /></noscript>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Assista até o final — 13 minutos</div>
+    <h1>Festa em casa com <span>pizzas, esfihas e brigadeiros</span> — sem buffet</h1>
+    <p class="sub">30 receitas testadas + o app Planejador da Festa, que calcula as quantidades por convidado e mostra a sua economia. Veja tudo por dentro no vídeo.</p>
+    <div class="vsl-frame">
+      <video controls preload="metadata" poster="../assets/thumb-vsl-combo.png" src="../assets/combo-festa-em-casa-vsl-longa.mp4" playsinline></video>
+    </div>
+    <a class="cta" href="https://pay.kiwify.com.br/LGx9dtA" onclick="if(window.fbq)fbq('track','InitiateCheckout')">QUERO O COMBO POR R$ 37</a>
+    <p class="cta-note">De R$ 83 por R$ 37 — pagamento único via Kiwify · ou 4x de R$ 10,03 (total R$ 40,12) no cartão</p>
+    <div class="guarantee"><strong>Garantia de 7 dias:</strong> Você tem 7 dias para pedir seu dinheiro de volta, sem perguntas, reembolso integral.</div>
+    <p class="secure">🔒 Compra protegida pela Kiwify · 7 dias de garantia</p>
+  </div>
+
+<!-- Rastreamento de funil (Meta Pixel) — página VSL -->
+<script>
+  (function () {
+    "use strict";
+    var CONTENT_NAME = "Combo Festa em Casa";
+    function track(name, params, standard) {
+      if (typeof window.fbq !== "function") return;
+      var p = { content_name: CONTENT_NAME };
+      if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+      try { window.fbq(standard ? "track" : "trackCustom", name, p); } catch (e) {}
+    }
+    track("ViewContent", { value: 37.00, currency: "BRL", content_type: "product" }, true);
+    var fired = {}, maxWatch = 0;
+    function once(key) { if (fired[key]) return false; fired[key] = true; return true; }
+    var video = document.querySelector("video");
+    if (video) {
+      video.addEventListener("play", function () { if (once("vslplay")) track("VSLPlay", { page: "vsl" }); });
+      video.addEventListener("timeupdate", function () {
+        if (!video.duration) return;
+        var wp = Math.round((video.currentTime / video.duration) * 100);
+        if (wp > maxWatch) maxWatch = wp;
+        [25,50,75,95].forEach(function (q) {
+          if (wp >= q && once("vslwatch"+q)) track("VSLWatch"+q, { watch_percent: q, page: "vsl" });
+        });
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".cta"), function (btn) {
+      btn.addEventListener("click", function () { track("CTAClick", { button_location: "vsl", button_text: btn.textContent.replace(/\s+/g, " ").trim() }); });
+    });
+    setTimeout(function () { track("TimeOnPage30s", { seconds: 30 }); }, 30000);
+    setTimeout(function () { track("TimeOnPage60s", { seconds: 60 }); }, 60000);
+    window.addEventListener("pagehide", function () {
+      if (!once("pagehide")) return;
+      track("PageHide", { page: "vsl", max_watch_percent: maxWatch });
+    });
+  })();
+</script>
+</body>
+</html>
